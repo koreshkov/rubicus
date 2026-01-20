@@ -1,1 +1,14 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@source "../src";
+
+@theme {
+    --color-*: initial;
+    --color-red: #c41e3a;
+    --color-orange: #ff5800;
+    --color-yellow: #ffd500;
+    --color-white: #ffffff;
+    --color-green: #009e60;
+    --color-blue: #0051ba;
+    --color-black: #000000;
+}

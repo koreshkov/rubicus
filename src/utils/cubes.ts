@@ -1,6 +1,7 @@
 type Cube = {
     position: [number, number, number];
     size: [number, number, number];
+    radius: number;
     faces: Cube[];
     color: string;
 };
@@ -34,11 +35,13 @@ const getCubes = (itemSize: number, itemsPerSide: number) => {
 
                 const faceSize = itemSize * 0.9;
                 const faceThickness = itemSize * 0.02;
+                const facesRadius = faceThickness * 0.5;
 
                 if (x === 0) {
                     faces.push({
                         position: [-(cubeSize * 0.5), 0, 0],
                         size: [faceThickness, faceSize, faceSize],
+                        radius: facesRadius,
                         faces: [],
                         color: colors.green,
                     });
@@ -48,6 +51,7 @@ const getCubes = (itemSize: number, itemsPerSide: number) => {
                     faces.push({
                         position: [cubeSize * 0.5, 0, 0],
                         size: [faceThickness, faceSize, faceSize],
+                        radius: facesRadius,
                         faces: [],
                         color: colors.blue,
                     });
@@ -57,6 +61,7 @@ const getCubes = (itemSize: number, itemsPerSide: number) => {
                     faces.push({
                         position: [0, -(cubeSize * 0.5), 0],
                         size: [faceSize, faceThickness, faceSize],
+                        radius: facesRadius,
                         faces: [],
                         color: colors.yellow,
                     });
@@ -66,6 +71,7 @@ const getCubes = (itemSize: number, itemsPerSide: number) => {
                     faces.push({
                         position: [0, cubeSize * 0.5, 0],
                         size: [faceSize, faceThickness, faceSize],
+                        radius: facesRadius,
                         faces: [],
                         color: colors.white,
                     });
@@ -75,6 +81,7 @@ const getCubes = (itemSize: number, itemsPerSide: number) => {
                     faces.push({
                         position: [0, 0, -(cubeSize * 0.5)],
                         size: [faceSize, faceSize, faceThickness],
+                        radius: facesRadius,
                         faces: [],
                         color: colors.orange,
                     });
@@ -84,6 +91,7 @@ const getCubes = (itemSize: number, itemsPerSide: number) => {
                     faces.push({
                         position: [0, 0, cubeSize * 0.5],
                         size: [faceSize, faceSize, faceThickness],
+                        radius: facesRadius,
                         faces: [],
                         color: colors.red,
                     });
@@ -96,6 +104,7 @@ const getCubes = (itemSize: number, itemsPerSide: number) => {
                         number,
                     ],
                     size: [cubeSize, cubeSize, cubeSize],
+                    radius: cubeSize * 0.05,
                     faces,
                     color: colors.black,
                 });
